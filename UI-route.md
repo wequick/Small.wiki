@@ -1,4 +1,4 @@
-{Small} use **bundles.json** file to configure **UI routes**.
+Small use **bundles.json** file to configure **UI routes**.
 
 Example:
 ```json
@@ -19,33 +19,64 @@ Example:
 
 ### Main route
 
+The main route is composed of the **uri** and the **pkg**.
 The **pkg** is the package id of the bundle.
-The **uri** and the **pkg** compose of the main route.
 
 From | To
 -----|----
 home<br/>home/index.html<br/>home.html | Bundle entrance
 
-#### entrance
+#### Bundle entrance
 
 The default page or the principal class of the bundle.
 
 Bundle type | Default page | Example
 ------------|--------------|--------
-Android     | Launcher activity
-iOS         | Same name controller with the bundle id's last component | id: net.wequicl.smallios.bundle.home<br/>entrance: HomeController
+Android     | The launcher activity registered in AndroidManifest.xml
+iOS         | The same name controller with the bundle id's last component | id: \*.bundle.home<br/>entrance: HomeController
 Web         | index.html
 
+#### Usage
+
+* Android
+
+    ```java
+    Small.openUri("home", context); // Turn to *.bundle.home.MainActivity (1)
+    ```
+* iOS
+
+    ```objective-c
+    [Small openUri:@"home" fromController:controller]; // Turn to *.bundle.home.HomeController (2)
+    ```
+* Web
+
+    ```html
+    <a href="http://m.wequick.net/demo/home">home</a> <!-- Turn to (1) or (2) by current device -->
+    ```
 ---
 
 ### Sub routes
 
-The **rules** specify sub routes.
+The sub routes is specified by the **rules**.
 
-### Bundle configuration
+From | To
+-----|----
+home/$key<br/>home/$key/index.html<br/>home/$key.html | ${value}Activity<br/>${value}Controller
 
-Key | Description | Example | Note
-----|-------------|---------|------
- uri|             | home
- pkg| the bundle package id | .bundle.home<br/>[host id].bundle.home | If start with "\.", take the host package id as prefix
-rules| uri routes | [from]:[to] |
+#### Usage
+
+* Android
+
+    ```java
+    Small.openUri("home/page1", context); // Turn to *.bundle.home.MyPage1Activity (1)
+    ```
+* iOS
+
+    ```objective-c
+    [Small openUri:@"home/page1" fromController:controller]; // Turn to *.bundle.home.MyPage1Controller (2)
+    ```
+* Web
+
+    ```html
+    <a href="http://m.wequick.net/demo/home/page1">page1</a> <!-- Turn to (1) or (2) by current device -->
+    ```
