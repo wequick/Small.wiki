@@ -1,6 +1,0 @@
-Small
-    * [[Home|home]]
-    * [[UI route|UI-route]]
-Platforms
-    Android
-        * [[Dynamic loading|Dynamic-loading]]
