@@ -53,6 +53,7 @@ Web         | index.html
     ```html
     <a href="http://m.wequick.net/demo/home">home</a> <!-- Turn to (1) or (2) by current device -->
     ```
+
 ---
 
 ### Sub routes
@@ -61,7 +62,7 @@ The sub routes is specified by the **rules**.
 
 From | To
 -----|----
-home/$key<br/>home/$key/index.html<br/>home/$key.html | ${value}Activity<br/>${value}Controller
+home/**$key**<br/>home/**$key**/index.html<br/>home/**$key**.html | **$value**Activity<br/>**$value**Controller
 
 #### Usage
 
