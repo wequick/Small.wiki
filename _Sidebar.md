@@ -8,3 +8,4 @@ Platforms
   * [[Resource id reassignment|Android-resource-id-reassignment]]
  * [[iOS|iOS]]
  * [[web|web]]
+  * [[Javascript API|Javascript API]]
