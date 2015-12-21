@@ -11,16 +11,21 @@
   var b = confirm('message')
   alert(b);
   ```
-* href
+* open page
 
   ```html
   <a href="http://www.wequick.net">wequick</a>
+  ```
+* close page
+
+  ```javascript
+  window.close();
   ```
 
 ### Native bridge API
 
 ```javascript
-Small.invoke(method, params, callback);
+Small.invoke(method, parameters, callback);
 ```
 
 #### Internal bridge API
@@ -32,7 +37,7 @@ Small.invoke(method, params, callback);
     title: 'title',
     message: 'message', 
     ok: 'OK'
-  }, null);
+  });
   ```
 * confirm
 
