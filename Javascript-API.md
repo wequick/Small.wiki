@@ -73,3 +73,29 @@ Small.invoke(method, parameters, callback);
   ```
 
 #### Custom bridge API
+
+* Android
+
+  ```java
+  Small.setWebViewClient(new WebView.Client() {
+      //...
+      @Override
+      public void onJSInvoked(Context context, WebView view, 
+              String method, HashMap<String, Object> parameters, 
+              WebView.JsResult result) {
+          if (method.equals('some_method')) {
+              Object ret = doSomeStuff(parameters);
+              result.finish(ret);
+          }
+      }
+  });
+  ```
+* iOS
+
+  ```objective-c
+  [Small registerJSMethod:@"some_method"
+              withHandler:^(NSDictionary *parameters, JSValue *callback) {
+      id ret = doSomeStuff(parameters);
+      [callback callWithArguments:@[ret]];
+  }
+  ```
