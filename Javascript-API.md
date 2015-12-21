@@ -1,0 +1,70 @@
+### Web compatible API
+
+* alert
+
+  ```javascript
+  alert('message');
+  ```
+* confirm
+
+  ```javascript
+  var b = confirm('message')
+  alert(b);
+  ```
+* href
+
+  ```html
+  <a href="http://www.wequick.net">wequick</a>
+  ```
+
+### Native bridge API
+
+```javascript
+Small.invoke(method, params, callback);
+```
+
+#### Internal bridge API
+
+* alert
+
+  ```javascript
+  Small.invoke('alert', {
+    title: 'title',
+    message: 'message', 
+    ok: 'OK'
+  }, null);
+  ```
+* confirm
+
+  ```javascript
+  Small.invoke('confirm', {
+    title: 'title',
+    message: 'message', 
+    buttons: ['OK', 'Cancel']
+  }, function(i) {
+    alert('Clicked button at index: ' + i);
+  });
+  ```
+* toast
+
+  ```javascript
+  Small.invoke('toast', {
+    message: 'message',
+    delay: 1 // unit: second, support 1 or 3, default as 1.
+  });
+  ```
+* hud
+
+  ```javascript
+  Small.invoke('hud', {
+    action: 'show',
+    message: 'message'
+  });
+
+  Small.invoke('hud', {
+    action: 'hide',
+    delay: 1 // unit: second, support 1 or 3, default as 1.
+  });
+  ```
+
+#### Custom bridge API
