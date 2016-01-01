@@ -96,11 +96,11 @@ Following is the fake code:
 ```java
 Context context = getApplicationContext();
 File plugin = new File(context.getApplicationInfo().dataDir, "lib/**.so");
-Element pluginDexElement = makeDexElement(plugin); // dalvik.system.DexPathList$Element
+Element element = makeDexElement(plugin); // dalvik.system.DexPathList$Element
 context.getClassLoader() // dalvik.system.DexClassLoader
         .@dexPathList // dalvik.system.DexPathList
         .@dexElements // dalvik.system.DexPathList$Element []
-        .insert(pluginDexElement, 0);
+        .insert(element, 0);
 ```
 
 [1]: https://android.googlesource.com/platform/libcore-snapshot/+/ics-mr1/dalvik/src/main/java/dalvik/system/DexClassLoader.java
