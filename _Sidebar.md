@@ -4,8 +4,9 @@ Small
 
 Platforms
  * [[Android|Android]]
-  * [[Dynamic loading|Android-dynamic-loading]]
-  * [[Resource id reassignment|Android-resource-id-reassignment]]
+  * [[Dynamic load classes|Android-dynamic-load-classes]]
+  * [[Dynamic load resources|Android-dynamic-load-resources]]
+  * [[Dynamic register activities|Android-dynamic-register-activities]]
  * [[iOS|iOS]]
  * [[web|web]]
   * [[Javascript API|Javascript API]]
