@@ -89,7 +89,7 @@ private static Element[] makeDexElements(ArrayList<File> files,
 ```
 By now, we can see that **DexClassLoader** only support files with extensions ".dex", ".jar", ".zip" and ".apk".
 
-For support ".so" file which can be automatic built in android application storage, we needs to do stuff as __**Archive File Loading Block**__ to create a **DexPathList$Element** and then reflect on host class loader, and expands it's **dexPathList's dexElements**.
+For support ".so" file which can be automatic built in android application storage, we needs to do stuff as __**Archive File Loading Block**__ to create a **DexPathList$Element** and then reflect on host class loader and expand it's **dexPathList's dexElements**.
 
 Following is the fake code:
 
