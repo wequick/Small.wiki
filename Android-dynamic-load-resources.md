@@ -61,7 +61,7 @@ By the way, in Android 5.0+ needs to set the **dynamicRefTable** for lookup bag 
 
 What's the bag and bag parent? 
 
-For example, we made a plugin with package id 0x34, and defined themes in it's styles.xml:
+For example, we made a plugin with package id 0x**34**, and defined themes in it's styles.xml:
 ```xml
 <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">..</style>
 <style name="AppTheme.NoActionBar">..</style>
@@ -72,7 +72,7 @@ Theme.AppCompat.Light.DarkActionBar
     `-- AppTheme <bag> (id: 0x34050001)
           `-- AppTheme.NoActionBar <bag> (id: 0x34050000)
 ```
-So **AppTheme.NoActionBar**'s parent is **AppTheme**, but in [ResourcesType.cpp][2], If has not pre-define **dynamicRefTable** (declare what 0x_**34**_ is), while looking up the parent of **AppTheme.NoActionBar** (0x_**34**_050000) it would abort and never find **AppTheme** and **Theme.AppCompat.Light.DarkActionBar**. 
+So **AppTheme.NoActionBar**'s parent is **AppTheme**, but in [ResourcesType.cpp][2], If has not pre-define **dynamicRefTable** (declare what 0x**34** is), while looking up the parent of **AppTheme.NoActionBar** (0x**34**050000) it would abort and never find **AppTheme** and **Theme.AppCompat.Light.DarkActionBar**. 
 
 The result is that, if your activity is an instance of **AppCompatActivity** but cannot apply the **AppCompat Theme**, then a crash raised.
 
