@@ -7,23 +7,23 @@ By default, it adds:
 1. "/framework/base.apk" - Android base resources (base)
 2. "/data/app/*.apk" - The launching apk resources (host)
 
-As we know, android resources are visited by an unique index with format _**0xPPTTNNNN**_.
+As we know, android resources are accessed by an unique index with format _**0xPPTTNNNN**_.
 
 * _**PP**_ - the resource package id (00-02: system, 7f: application, 03-7e: reserved)
 * _**TT**_ - the resource type id (types are 'attr', 'layout', 'string' and etc.)
 * _**NNNN**_ - the resource entry id
 
-To avoid id conflicts, the resources id in host and plugins should be partitioned.
+To avoid id conflicts, the resources ids in host and plugins should be partitioned.
 
 There are some ways to do this:
 
 1. Create a self-contained asset manager for each plugin.
-  - ❌Plugins can not visit to each other.
+  - ❌Plugins can not access resource to each other.
 2. Add all plugins' asset path to one asset manager (the host one).
   1. Arrange the entry ids (_**NNNN**_) by public.xml
     - ⚠️ High cost of maintenance.
   2. Arrange the type ids (_**TT**_) by public.xml
-    - ❌Plugins can not visit to each other. 
+    - ❌Plugins can not access resource to each other. 
   3. Arrange the package ids (_**PP**_)
     1. Modify **aapt** source code
       - ⚠️ High cost of maintenance.
@@ -43,6 +43,8 @@ res
   `-- layout
        `-- activity_main.xml
 ```
+
+They are all binary files, data structs are in [ResourcesType.h][2]
 
 ##### Repack resources.arsc
 
@@ -72,7 +74,7 @@ Theme.AppCompat.Light.DarkActionBar
     `-- AppTheme <bag> (id: 0x34050001)
           `-- AppTheme.NoActionBar <bag> (id: 0x34050000)
 ```
-So **AppTheme.NoActionBar**'s parent is **AppTheme**, but in [ResourcesType.cpp][2], If has not pre-define **dynamicRefTable** (declare what 0x**34** is), while looking up the parent of **AppTheme.NoActionBar** (0x**34**050000) it would abort and never find **AppTheme** and **Theme.AppCompat.Light.DarkActionBar**. 
+So **AppTheme.NoActionBar**'s parent is **AppTheme**, but in [ResourcesType.cpp][3], If has not pre-define **dynamicRefTable** (declare what 0x**34** is), while looking up the parent of **AppTheme.NoActionBar** (0x**34**050000) it would abort and never find **AppTheme** and **Theme.AppCompat.Light.DarkActionBar**. 
 
 The result is that, if your activity is an instance of **AppCompatActivity** but cannot apply the **AppCompat Theme**, then a crash raised.
 
@@ -155,4 +157,5 @@ Attr ids          | RES_XML_RESOURCE_MAP_TYPE = 0x180 | **Rewrite entry: each at
 Xml node          | RES_XML_START_ELEMENT_TYPE = 0x102 | **Rewrite entry: node attribute value**
 
 [1]: https://github.com/android/platform_frameworks_base/blob/master/core/java/android/content/res/AssetManager.java
-[2]: https://github.com/android/platform_frameworks_base/blob/master/libs/androidfw/ResourceTypes.cpp
+[2]: https://github.com/android/platform_frameworks_base/blob/master/include/androidfw/ResourceTypes.h
+[3]: https://github.com/android/platform_frameworks_base/blob/master/libs/androidfw/ResourceTypes.cpp
