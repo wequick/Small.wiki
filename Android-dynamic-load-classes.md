@@ -1,4 +1,5 @@
-Android classes are loaded by [DexClassLoader][1].
+Android classes are loaded by [DexClassLoader][1]. 
+> Android类由[DexClassLoader][1]加载
 
 ```java
 public class DexClassLoader extends BaseDexClassLoader {
@@ -8,7 +9,7 @@ public class DexClassLoader extends BaseDexClassLoader {
     }
 }
 ```
-It was simply redirect to class [BaseDexClassLoader][2].
+It was simply redirect to class [BaseDexClassLoader][2]. <br/>转向[BaseDexClassLoader][2]
 ```java
 public BaseDexClassLoader(String dexPath, File optimizedDirectory,
         String libraryPath, ClassLoader parent) {
