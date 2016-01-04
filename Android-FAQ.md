@@ -37,6 +37,11 @@
 
   > 插件中所有的公共资源、类将会被分离。宿主、各个插件之间的资源可以互相访问，支持SharedPreferences，完全透明。
 
+### 致谢
+感谢以下开发者的提问：
+
+* [likebamboo](https://github.com/likebamboo)
+
 [1]: https://github.com/singwhatiwanna/dynamic-load-apk
 [2]: https://github.com/melbcat/Direct-Load-apk
 [3]: https://github.com/limpoxe/Android-Plugin-Framework
