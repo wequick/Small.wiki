@@ -14,19 +14,17 @@
   2. Direct-Load-apk对dynamic-load-apk进行了改进，支持this。但也是用代理Activity，实现较为繁琐；
   3. Android-Plugin-Framework是一个相对完整的框架，但资源分区方案还不够理想，不支持加载.so插件；
   4. ACDD 使用了osgi，没有细看。。坑点是资源分区要使用修改aapt源码再重新编译的方案；
-  5. DroidPlugin支持对完整apk的动态加载，但是没有考虑实际场景：怎么把插件包做到最小。
-  
-  Small的开发其实是跟随1、2、3走过来的。从实际场景出发，基于“轻量、透明、极小化、跨平台”的理念：
-  * 把核心代码量控制在了一个文件([ApkBundleLauncher][6])500行以内
-  * 不修改aapt源码，实现了资源id PP段的再分配
-  * 通过对aapt生成的二进制文件的后期加工，最大化分离无用的资源，使得插件包最小达到4k左右
-  * 支持对本地化网页进行插件打包，实现跨平台
-    
-  资源分区的原理与方案对比见[Dynamic load resources](Android-dynamic-load-resources)
+  5. DroidPlugin支持对完整apk的动态加载，但是没有关于非独立插件的加载（资源分区要复杂得多）；
+  6. 这些框架似乎都不支持AppCompat包；
+  7. Small的开发其实是跟随1、2、3走过来的。从实际场景出发，基于“轻量、透明、极小化、跨平台”的理念：
+    * 把核心代码量控制在了一个文件([ApkBundleLauncher][6])500行以内
+    * 不修改aapt源码，实现了资源id PP段的再分配（原理见[Dynamic load resources](Android-dynamic-load-resources)）
+    * 通过对aapt生成的二进制文件的后期加工，最大化分离无用的资源，使得插件包最小达到4k左右
+    * 支持对本地化网页进行插件打包，实现跨平台
 
 3. 目前大多插件框架对Service的支持不太好，Small是否支持，支持度怎么样。
 
-  > 实际场景中，Service的更新频度较低，可以预埋在宿主的manifest文件中。
+  > 支持动态加载，不支持动态注册。实际场景中，Service的更新频度较低，注册可以预埋在宿主的manifest文件中。
 
 4. 插件与宿主必须运行在同一个进程吗？ 是否支持插件运行在单独的进程中。
 
