@@ -39,7 +39,7 @@ private Activity performLaunchActivity(ActivityClientRecord r, Intent customInte
 }
 ```
 
-To dynamic register activities, we register a stub activity in `AndroidManifest.xml` to cheat (1) to manager the activity life circle for us. And then on (2) restore to the real dynamic activity instance.
+To dynamic register activities, we register a stub activity in `AndroidManifest.xml` to cheat (1) to manager the activity life circle for us. And then cheat (2) to create the plugin activity instance.
 
 So all the things to do is wrapper a instrumentation and replace the host one.
 
