@@ -9,7 +9,9 @@ public class DexClassLoader extends BaseDexClassLoader {
     }
 }
 ```
-It was simply redirect to class [BaseDexClassLoader][2]. <br/>转向[BaseDexClassLoader][2]
+It was simply redirect to class [BaseDexClassLoader][2]. 
+>转向[BaseDexClassLoader][2]
+
 ```java
 public BaseDexClassLoader(String dexPath, File optimizedDirectory,
         String libraryPath, ClassLoader parent) {
@@ -20,6 +22,8 @@ public BaseDexClassLoader(String dexPath, File optimizedDirectory,
 }
 ```
 Let's track the **dexPath**, as usual, it's "/data/../*.apk", now it was used to create the pathList ([DexPathList][3]).
+> 追踪下参数 **dexPath**，这个鬼通常是"/data/../*.apk"，现用作创建pathList
+
 ```java
 public DexPathList(ClassLoader definingContext, String dexPath,
         String libraryPath, File optimizedDirectory) {
@@ -30,6 +34,8 @@ public DexPathList(ClassLoader definingContext, String dexPath,
 }
 ```
 And then dexElements ( DexPathList$Element[] ) was created.
+> 再创建dexElements，注意下面代码里的 **Archive File Loading Block**，压缩包加载代码块
+
 ```java
 private static final String DEX_SUFFIX = ".dex";
 private static final String JAR_SUFFIX = ".jar";
@@ -89,10 +95,13 @@ private static Element[] makeDexElements(ArrayList<File> files,
 }
 ```
 By now, we can see that **DexClassLoader** only support files with extensions ".dex", ".jar", ".zip" and ".apk".
+> 可以看到，**DexClassLoader**不支持".so"后缀
 
 For support ".so" file which can be automatic built in android application storage, we needs to do stuff as __**Archive File Loading Block**__ to create a **DexPathList$Element** and then reflect on host class loader and expand it's **dexPathList's dexElements**.
+> 为了让应用启动时能自动复制插件包到应用存储目录，需要支持".so"后缀。做法就是模拟 __**压缩包加载代码块**__，创建一个dex元素，再反射添加到宿主class loader里的dexPathList。
 
 Following is the fake code:
+> 伪代码：
 
 ```java
 Context context = getApplicationContext();
