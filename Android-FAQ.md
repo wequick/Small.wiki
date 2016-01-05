@@ -42,6 +42,10 @@
 
 * [likebamboo](https://github.com/likebamboo)
 
+### 更多问题？
+
+联系我们：<a target="_blank" href="http://shang.qq.com/wpa/qunwpa?idkey=d9b57f150084ba4b30c73d0a2b480e30c99b8718bf16bb7739af740f7d1e21f3"><img border="0" src="http://pub.idqqimg.com/wpa/images/group.png" alt="快客 - Small Android" title="快客 - Small Android"></a>
+
 [1]: https://github.com/singwhatiwanna/dynamic-load-apk
 [2]: https://github.com/melbcat/Direct-Load-apk
 [3]: https://github.com/limpoxe/Android-Plugin-Framework
