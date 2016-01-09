@@ -2,11 +2,11 @@
   
   > 内置是为了首次启动更快，如果不内置也行，可以在启动页下载插件。
 
-2. 目前开源的插件开发框架有很多，Small 跟这些框架的区别是什么，优缺点呢？：
+2. 目前开源的插件开发框架有很多，Small 跟这些框架的区别是什么，优缺点呢？
   1. 百度工程师开发的 [Dynamic-load-apk][1] 
   2. melbcat开源的 [Direct-Load-apk][2]
   3. limpoxe开源的 [Android-Plugin-Framework][3]
-  4. 阿里工程师开发的 [ACDD][4]
+  4. bunnyblue开源的 [ACDD][4]
   5. 携程工程师开发的 [DynamicAPK][5]
   6. 360工程师开发的 [DroidPlugin][6]
    
