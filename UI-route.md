@@ -81,3 +81,53 @@ home/**$key**<br/>home/**$key**/index.html<br/>home/**$key**.html | **$value**Ac
     ```html
     <a href="http://m.wequick.net/demo/home/page1">page1</a> <!-- Turn to (1) or (2) by current device -->
     ```
+
+### Passing parameters
+
+Support passing parameters just like the web url way.
+
+#### Passing
+
+* Android
+
+    ```java
+    Small.openUri("detail?from=app.home", context);
+    ```
+* iOS
+
+    ```objective-c
+    [Small openUri:@"detail?from=app.home" fromController:controller];
+    ```
+* Web
+
+    ```html
+    <a href="http://m.wequick.net/detail.html?from=web.about">Call app.detail</a>
+    ```
+
+#### Receiving
+
+* Android
+
+    ```java
+    // app.detail/MainActivity
+    Uri uri = Small.getUri(this);
+    if (uri != null) {
+        String from = uri.getQueryParameter("from");
+        // Do stuff by `from'
+    }
+    ```
+* iOS
+
+    ```objective-c
+    // DetailController.h
+    @property (nonatomic, strong) NSString *from;
+
+    // DetailController.m
+    NSString *from = self.from;
+    ```
+* Web
+
+    ```javascript
+    var query = window.location.search.substr(1);
+    // Do stuff by `query', something like `from=app.home'
+    ```
