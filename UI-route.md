@@ -101,7 +101,7 @@ Support passing parameters just like the web url way.
 * Web
 
     ```html
-    <a href="http://m.wequick.net/detail.html?from=web.about">Call app.detail</a>
+    <a href="http://m.wequick.net/demo/detail.html?from=web.about">Call app.detail</a>
     ```
 
 #### Receiving
