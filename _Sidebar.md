@@ -9,5 +9,5 @@ Platforms
   * [[Dynamic register activities|Android-dynamic-register-activities]]
   * [[FAQ|Android-faq]]
  * [[iOS|iOS]]
- * [[web|web]]
+ * [[Web|Web]]
   * [[Javascript API|Javascript API]]
