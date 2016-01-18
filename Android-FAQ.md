@@ -45,6 +45,10 @@
   > &nbsp;&nbsp;&nbsp;&nbsp;(3) 类加载器的dexElements同时包含了(1)跟(2)<br/>
   > 但是很遗憾，我们并不满足(1)。所有的插件并非独立的，或多或少依赖于宿主包或者公共库，难以“独善其身”，无法被打上[CLASS_ISPREVERIFIED](https://android.googlesource.com/platform/dalvik.git/+/51801371a9b0f829303d326a2300518177dde3e8/vm/oo/Resolve.cpp)标签。
 
+7. 为什么我能编译通过，但是Android Studio IDE里一堆红色错误提示？
+
+  > IDE认的是Debug模式下的代码，找不到便会出现红色错误。解决方法：Build->Clean
+
 ### 致谢
 感谢以下开发者的提问：
 
