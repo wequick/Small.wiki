@@ -37,10 +37,18 @@
 
   > 插件中所有的公共资源、类将会被分离。宿主、各个插件之间的资源可以互相访问，支持SharedPreferences，完全透明。
 
+6. 动态加载dex，为何不会出现pre-verified异常？
+  
+  > 如果你认识到这个问题，说明你已经有热补丁的原理基础。首先出现这个问题的充分条件：<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(1) 一个“独善其身”的class.dex（所有的类引用都在本dex内，没有跨dex调用）<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(2) 热补丁patch.dex包含(1)中的某个类<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(3) 类加载器的dexElements同时包含了(1)跟(2)<br/>
+  > 但是很遗憾，我们并不满足(1)。所有的插件并非独立的，或多或少依赖于宿主包或者公共库，难以“独善其身”，无法被打上[CLASS_ISPREVERIFIED](https://android.googlesource.com/platform/dalvik.git/+/51801371a9b0f829303d326a2300518177dde3e8/vm/oo/Resolve.cpp)标签。
+
 ### 致谢
 感谢以下开发者的提问：
 
-* [likebamboo](https://github.com/likebamboo)
+* [likebamboo](https://github.com/likebamboo) （1-5）
 
 ### 更多问题？
 
