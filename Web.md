@@ -31,7 +31,7 @@ HTML用Javascript脚本（字符串），需要在运行时通过内置的Javasc
 
 1. [Samurai-Native](https://github.com/hackers-painters/samurai-native)
 2. [React-Native](https://github.com/facebook/react-native)
-3. 淘宝App iOS版本（破解时发现的）
+3. 淘宝App iOS版本（破解时发现：布局json，渲染TBLayout）
 
 但是缺点也很明显：
 
