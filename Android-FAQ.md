@@ -51,18 +51,12 @@
 
 8. 能不能下载插件？
 
-  > 正在开发中。
+  > 支持。
 
 ### 致谢
 感谢以下开发者的提问：
 
 * [likebamboo](https://github.com/likebamboo) （1-5）
-
-### 更多问题？
-
-<a target="_blank" href="http://shang.qq.com/wpa/qunwpa?idkey=d9b57f150084ba4b30c73d0a2b480e30c99b8718bf16bb7739af740f7d1e21f3"><img border="0" src="http://pub.idqqimg.com/wpa/images/group.png" alt="快客 - Small Android" title="快客 - Small Android"></a>
-
-> QQ群链接无法使用的手动加 **374601844**，验证填写你是从何得知Small的，如qq, csdn, github, 朋友推荐。<br/> 进群改备注：如_“福州-GalenLin”_。
 
 [1]: https://github.com/singwhatiwanna/dynamic-load-apk
 [2]: https://github.com/melbcat/Direct-Load-apk
