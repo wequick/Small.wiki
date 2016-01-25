@@ -77,16 +77,11 @@ Small.invoke(method, parameters, callback);
 * Android
 
   ```java
-  Small.setWebViewClient(new WebView.Client() {
-      //...
+  Small.registerJsHandler("some_method", new JsHandler() {
       @Override
-      public void onJSInvoked(Context context, WebView view, 
-              String method, HashMap<String, Object> parameters, 
-              WebView.JsResult result) {
-          if (method.equals('some_method')) {
-              Object ret = doSomeStuff(parameters);
-              result.finish(ret);
-          }
+      public void handle(Context context, Map<String, Object> parameters, JsResult result) {
+          Object ret = doSomeStuff(parameters);
+          result.finish(ret);
       }
   });
   ```
