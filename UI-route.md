@@ -9,8 +9,8 @@ Example:
       "uri": "home",
       "pkg": ".bundle.home",
       "rules": {
-        "page1": "MyPage1",
-        "page2": "MyPage2"
+        "page1": ".MyPage1",
+        "page2": ".MyPage2"
       }
     }
   ]
@@ -63,6 +63,8 @@ The sub routes is specified by the **rules**.
 From | To
 -----|----
 home/**$key**<br/>home/**$key**/index.html<br/>home/**$key**.html | **$value**Activity<br/>**$value**Controller
+
+If the **$value** starts with ".", search the class in current bundle, otherwise search in global. This is just like the `android:name` definition for activities in `AndroidManifest.xml`.
 
 #### Usage
 
