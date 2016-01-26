@@ -30,11 +30,11 @@ home<br/>home/index.html<br/>home.html | Bundle entrance
 
 The default page or the principal class of the bundle.
 
-Bundle type | Default page | Example
-------------|--------------|--------
-Android     | The launcher activity registered in AndroidManifest.xml
-iOS         | The same name controller with the bundle id's last component | id: \*.bundle.home<br/>entrance: HomeController
-Web         | index.html
+| Bundle type | Default page                                            |
+|-------------|---------------------------------------------------------|
+| Android     | The launcher activity registered in AndroidManifest.xml |
+| iOS         | The principal controller class defined in Info.plist    |
+| Web         | index.html                                              |
 
 #### Usage
 
