@@ -37,13 +37,15 @@
 
   > 插件中所有的公共资源、类将会被分离。宿主、各个插件之间的资源可以互相访问，支持SharedPreferences，完全透明。
 
-6. 动态加载dex，为何不会出现pre-verified异常？
+6. 为什么偶尔出现pre-verified异常？
   
-  > 如果你认识到这个问题，说明你已经有热补丁的原理基础。首先出现这个问题的充分条件：<br/>
-  > &nbsp;&nbsp;&nbsp;&nbsp;(1) 一个“独善其身”的class.dex（所有的类引用都在本dex内，没有跨dex调用）<br/>
-  > &nbsp;&nbsp;&nbsp;&nbsp;(2) 热补丁patch.dex包含(1)中的某个类<br/>
-  > &nbsp;&nbsp;&nbsp;&nbsp;(3) 类加载器的dexElements同时包含了(1)跟(2)<br/>
-  > 但是很遗憾，我们并不满足(1)。所有的插件并非独立的，或多或少依赖于宿主包或者公共库，难以“独善其身”，无法被打上[CLASS_ISPREVERIFIED](https://android.googlesource.com/platform/dalvik.git/+/51801371a9b0f829303d326a2300518177dde3e8/vm/oo/Resolve.cpp)标签。
+  > 这个问题属于dex热修复范畴。首先出现这个问题的充分条件：<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(1) 一个“独善其身”的A.dex（所有的类引用都在本dex内，没有跨dex调用）<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(2) 另一个B.dex包含(1)中的某个类XiaoMing<br/>
+  > &nbsp;&nbsp;&nbsp;&nbsp;(3) 一个类加载器同时加载了(1)跟(2)，查找时(2)优先于(1)<br/>
+  > 当程序试图调用XiaoMing时，在B中发现了，但是回头一看XiaoMing早已被A包养了。遂崩溃。<br/>
+  > 通常我们并不满足(1)。插件并非独立的，或多或少依赖于宿主包或者公共库，难以“独善其身”，无法被打上[CLASS_ISPREVERIFIED](https://android.googlesource.com/platform/dalvik.git/+/51801371a9b0f829303d326a2300518177dde3e8/vm/oo/Resolve.cpp)标签。<br/>
+  > /!\ 但是lib.*公共库有可能满足(1)。。这个好像有点尴尬。。
 
 7. 为什么我能编译通过，但是Android Studio IDE里一堆红色错误提示？
 
