@@ -55,6 +55,24 @@
 
   > 支持。
 
+9. Gradle一直download jcenter small-0.11.aar, 请问如何解决这个问题？
+   > 我的project build.gradle 配置如下：
+   >  buildscript {
+   >    repositories {
+   >        jcenter()
+   >    }
+   >    dependencies {
+   >        classpath 'com.android.tools.build:gradle:1.3.0'
+   >        classpath 'net.wequick.tools.build:gradle-small:0.1.1'
+   >    }
+   > }
+   > allprojects {
+   >    repositories {
+   >        jcenter()
+   >   }
+   > }
+   > apply plugin: 'net.wequick.small' 
+
 ### 致谢
 感谢以下开发者的提问：
 
