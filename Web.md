@@ -7,7 +7,7 @@
 * 又空降一个CTO，_&ldquo;效率这么低，我以前的团队都是用Hybrid&rdquo;_
 * 又换了一个产品，_&ldquo;发布这么麻烦，怎么不用Hybrid？&rdquo;_
 
-但是我只想OS下：_&ldquo;Hybrid根本就是**裸奔**&rdquo;_，为什么？
+但是我只想说：_&ldquo;Hybrid根本就是**裸奔**&rdquo;_，为什么？
 
 1. 从资源布局的角度：
 
@@ -38,18 +38,20 @@
 
 1. [Samurai-Native](https://github.com/hackers-painters/samurai-native)
 2. [React-Native](https://github.com/facebook/react-native)
-3. 淘宝App iOS版本（破解时发现：布局json，渲染TBLayout，有空了把我仿的开源）
+3. 淘宝App（布局json，渲染TBLayout，可以看下[我仿的版本](https://github.com/galenlin/TBLayout)）
 
 不得不说这些都是神级大作，但是也有些不可否认的缺憾：
 
 1. 如果你不做编译，运行时还是直接对字符串操作
 2. 难以团队化
 
-  > 因为接入成本太高，首先我要学会你的**新语言**，再让我的成员学会它。
+  > 因为接入成本太高，首先我要学会你的**新语言**，再让我的成员学会它。<br/>
+  > 即便你成功组建了这样一个团队，但是换个公司又得重新来过。
+
 3. 滞后风险
 
   > 官方的新特性不定期发布，**新语言**可能要跟随做适配，但你等不了。<br/>
-  > 举个例子，在iOS5.0时代，我们有个项目用了**BEE**框架，但是到7.0的时候原生的UINavigationBar、UITabBar出了侧滑特效。用**BEE**无法满足，最后苦逼的重构回原生。
+  > 举个例子，在iOS5.0时代，我们有个项目用了**BEE**框架，但是到7.0的时候原生的UINavigationBar、UITabBar出了侧滑特效。用**BEE**无法满足，最后苦逼的重构回原生。不过还是感谢这个框架，算是接触到的第一个架构级别的开源项目。
 
 ### 我们的选择
 
