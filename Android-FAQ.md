@@ -4,7 +4,7 @@
 
 2. 目前开源的插件开发框架有很多，Small 跟这些框架的区别是什么，优缺点呢？
   1. 百度工程师开发的 [Dynamic-load-apk][1] 
-  2. melbcat开源的 [Direct-Load-apk][2]
+  2. FinalLody开源的 [Direct-Load-apk][2]
   3. limpoxe开源的 [Android-Plugin-Framework][3]
   4. bunnyblue开源的 [ACDD][4]
   5. 携程工程师开发的 [DynamicAPK][5]
