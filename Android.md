@@ -8,4 +8,8 @@
 
 * [Gradle-Small-Plugin](https://github.com/wequick/Small/tree/master/Android/DevSample/buildSrc)
 
+其他：
+
+* [Gradle调试](http://galenlin.gitcafe.io/zh-cn/android/2016/01/30/debug-gradle-on-android-studio.html)
+
 [FAQ](Android-faq)
