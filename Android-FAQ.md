@@ -57,7 +57,8 @@
 
 9. 下载了Sample，一启动就“闪退”？
 
-  > 如果log没有任何异常信息，请确认已经按照文档先编译插件：buildLib, buildBundle。
+  > 如果log没有任何异常信息，请确认已经按照文档先编译插件：buildLib, buildBundle。<br/>
+  > 如果出现log: `Package xx has no certificates at entry AndroidManifest.xml; ignoring!`，请先设置签名。
 
 ### 致谢
 感谢以下开发者的提问：
