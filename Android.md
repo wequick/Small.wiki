@@ -10,6 +10,6 @@
 
 其他：
 
-* [Gradle调试](http://galenlin.gitcafe.io/zh-cn/android/2016/01/30/debug-gradle-on-android-studio.html)
+* [Gradle调试](http://galenlin.github.io/en/android/2016/01/29/debug-gradle-on-android-studio.html)
 
 [FAQ](Android-faq)
