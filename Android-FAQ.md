@@ -62,15 +62,16 @@
 
 10. Small.setBaseUri怎么设置？有什么用？
 
-  > 这个是用于跨平台的，如果没有web类场景（本地网页插件、M站、PC站点）可以忽略。
-  > 用途示例：Small.setBaseUri("http://m.wequick.net/demo/"); 那么在网页中点击链接"http://m.wequick.net/demo/xx.html"，可以调用到本地的xx插件模块。
+  > 这个是用于跨平台的，如果没有web类场景（本地网页插件、M站、PC站点）可以忽略。<br/>
+  > 用途示例：`Small.setBaseUri("http://m.wequick.net/demo/")`; <br/>
+  > 那么在网页中点击链接`"http://m.wequick.net/demo/xx.html"`，可以调用到本地的xx插件模块。
 
 11. Sample和DevSample什么关系？
 
-  > DevSample是源码所在，其中的buildSrc发布后形成Sample里的`net.wequick.tools.build:gradle-small:发布版本`，small发布后形成Sample里的`aarVersion = 'small发布版本'。
-  > 所以说DevSample是给所有的开源贡献者或者想要查看源码的人使用的；Sample则是面向普通开发者。
-  > 通常DevSample的代码会比较新，当累计更新到一定程度（实现某个功能、修复一定issue）后，会进行发布。
-  > 发布到Sample才是意义所在，而这个过程需要更多人关注到DevSample的源码，更多的贡献、更积极的反馈都有助于这个过程的推进。
+  > DevSample是源码所在，其中的buildSrc发布后形成Sample里的`net.wequick.tools.build:gradle-small:发布版本`，small发布后形成Sample里的`aarVersion = 'small发布版本'`。<br/>
+  > DevSample是面向所有的开源贡献者或者想要调试源码的人；Sample则是面向普通开发者。<br/>
+  > 通常DevSample的代码会比较新，当累计更新到一定程度（实现某个功能、修复一定issue）后，会进行发布。<br/>
+  > 发布到Sample才是意义所在，这个过程需要更多人关注到DevSample的源码，更多的贡献、更积极的反馈都有助于这个过程的推进。
 
 ### 致谢
 感谢以下开发者的提问：
