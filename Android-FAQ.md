@@ -45,7 +45,7 @@
   > &nbsp;&nbsp;&nbsp;&nbsp;(3) 一个类加载器同时加载了(1)跟(2)，查找时(2)优先于(1)<br/>
   > 当程序试图调用XiaoMing时，在B中发现了，但是回头一看XiaoMing早已被A包养了。遂崩溃。<br/>
   > 通常我们并不满足(1)。插件并非独立的，或多或少依赖于宿主包或者公共库，难以“独善其身”，无法被打上[CLASS_ISPREVERIFIED](https://android.googlesource.com/platform/dalvik.git/+/51801371a9b0f829303d326a2300518177dde3e8/vm/oo/Resolve.cpp)标签。<br/>
-  > /!\ 但是lib.*公共库有可能满足(1)。。这个好像有点尴尬。。
+  > /!\ 当出现这个问题时，请确认在不同的插件中是否引用了同一个第三方库或者其不同版本。
 
 7. 为什么我能编译通过，但是Android Studio IDE里一堆红色错误提示？
 
@@ -59,6 +59,18 @@
 
   > 如果log没有任何异常信息，请确认已经按照文档先编译插件：buildLib, buildBundle。<br/>
   > 如果出现log: `Package xx has no certificates at entry AndroidManifest.xml; ignoring!`，请先设置签名。
+
+10. Small.setBaseUri怎么设置？有什么用？
+
+  > 这个是用于跨平台的，如果没有web类场景（本地网页插件、M站、PC站点）可以忽略。
+  > 用途示例：Small.setBaseUri("http://m.wequick.net/demo/"); 那么在网页中点击链接"http://m.wequick.net/demo/xx.html"，可以调用到本地的xx插件模块。
+
+11. Sample和DevSample什么关系？
+
+  > DevSample是源码所在，其中的buildSrc发布后形成Sample里的`net.wequick.tools.build:gradle-small:发布版本`，small发布后形成Sample里的`aarVersion = 'small发布版本'。
+  > 所以说DevSample是给所有的开源贡献者或者想要查看源码的人使用的；Sample则是面向普通开发者。
+  > 通常DevSample的代码会比较新，当累计更新到一定程度（实现某个功能、修复一定issue）后，会进行发布。
+  > 发布到Sample才是意义所在，而这个过程需要更多人关注到DevSample的源码，更多的贡献、更积极的反馈都有助于这个过程的推进。
 
 ### 致谢
 感谢以下开发者的提问：
