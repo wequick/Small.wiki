@@ -81,6 +81,11 @@
   > 4. 标记升级：`bundle.upgrade()`
   > 5. 把应用退到后台再回来，更新即生效
 
+13. Cause: net/wequick/gradle/RootPlugin : Unsupported major.minor version 52.0
+
+  > 需要在本机安装JDK1.8，Windows用户可能需要重设环境变量。<br/>
+  > 验证安装成功方法：在命令行输入`javac -version`看是否为`javac 1.8.0_xx`
+
 ### 致谢
 感谢以下开发者的提问：
 
