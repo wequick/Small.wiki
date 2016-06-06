@@ -79,7 +79,8 @@
   > 2. 把升级的插件放到你的服务器上，假设URL为A
   > 3. 下载A到补丁包路径：`bundle.getPatchFile()`
   > 4. 标记升级：`bundle.upgrade()`
-  > 5. 把应用退到后台再回来，更新即生效
+  > 5. 把应用退到后台再回来，更新即生效<br/>
+  > 示例代码见[Sample/app.home/MainFragment][8]
 
 13. Cause: net/wequick/gradle/RootPlugin : Unsupported major.minor version 52.0
 
@@ -97,4 +98,5 @@
 [4]: https://github.com/bunnyblue/ACDD
 [5]: https://github.com/CtripMobile/DynamicAPK
 [6]: https://github.com/Qihoo360/DroidPlugin
-[7]: https://github.com/wequick/Small/blob/master/Android/aar-small/src/main/java/net/wequick/small/ApkBundleLauncher.java
+[7]: https://github.com/wequick/Small/blob/master/Android/DevSample/small/src/main/java/net/wequick/small/ApkBundleLauncher.java
+[8]: https://github.com/wequick/Small/blob/master/Android/Sample/app.home/src/main/java/net/wequick/example/small/app/home/MainFragment.java
