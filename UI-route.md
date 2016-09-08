@@ -1,4 +1,4 @@
-Small use **bundles.json** file to configure **UI routes**.
+Small use **bundle.json** file to configure **UI routes**.
 
 Example:
 ```json
