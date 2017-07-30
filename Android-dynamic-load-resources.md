@@ -26,18 +26,18 @@ There are some ways to do this:
   - ❌Plugins can not access resource to each other. `插件间无法访问资源`
 
 2. Add all plugins' asset path to host's asset manager. `添加所有资源路径到宿主`
-  1. Arrange the entry ids (_**NNNN**_) by public.xml `分配NN段`
-    - ⚠️ High cost of maintenance. `字段有限，不好维护`
+   1. Arrange the entry ids (_**NNNN**_) by public.xml `分配NN段`
+      - ⚠️ High cost of maintenance. `字段有限，不好维护`
 
-  2. Arrange the type ids (_**TT**_) by public.xml `分配TT段`
-    - ❌Plugins can not access resource to each other. `插件间无法访问资源`
+   2. Arrange the type ids (_**TT**_) by public.xml `分配TT段`
+      - ❌Plugins can not access resource to each other. `插件间无法访问资源`
 
-  3. Arrange the package ids (_**PP**_) `分配PP段`
-    1. Modify **aapt** source code `修改aapt源码`
-      - ⚠️ High cost of maintenance. `不好维护`
+   3. Arrange the package ids (_**PP**_) `分配PP段`
+      1. Modify **aapt** source code `修改aapt源码`
+         - ⚠️ High cost of maintenance. `不好维护`
 
-    2. Modify the products of **aapt** (binary resources.arsc and \*.xml) `修改aapt生成产物`
-      - ✅Seamless, and the ability of ultimate slicing. `无缝连接，支持极致剪裁`
+      2. Modify the products of **aapt** (binary resources.arsc and \*.xml) `修改aapt生成产物`
+         - ✅Seamless, and the ability of ultimate slicing. `无缝连接，支持极致剪裁`
 
 Now, out final plan is to repack android asset package and reset package id of it's resources.
 > 我们的最终方案是对资源包进行重新打包，重设资源id
