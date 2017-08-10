@@ -6,6 +6,7 @@ Example:
   "version": "1.0.0",
   "bundles": [
     {
+      "type":"app",
       "uri": "home",
       "pkg": ".bundle.home",
       "rules": {
@@ -16,6 +17,14 @@ Example:
   ]
 }
 ```
+属性 | 介绍
+-----|----
+type|类型 可选 app lib web 
+uri |跳转转的url别名
+pkg|包名
+rules|包含的页面数组 如LoginActivity或LoginFragment 则 "login":"Login"
+
+
 
 ### Main route
 
