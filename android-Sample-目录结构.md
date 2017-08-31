@@ -23,8 +23,7 @@
  * 受限 Activity
  * * 包含了暂不支持的属性：process, configChanges 等
  * * 可能使用 FLAG_ACTIVITY_CLEAR_TOP 标签来启动 (#415)
-*  **任何 Provider, Service, BroadcastReceiver**
-2. 必须在宿主占坑的资源，包括：
+*  **任何 Provider, Service, BroadcastReceiver 必须在宿主占坑的资源，包括：**
 * 转场动画
 * 通知栏图标、自定义视图
 * 桌面快捷方式图标
