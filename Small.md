@@ -1,5 +1,3 @@
-
-# Small
 Small, a small framework to split app into small parts.
 
 [[Android|Android]]
